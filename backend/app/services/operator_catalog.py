@@ -174,7 +174,7 @@ def calculate_backend_coverage(db: Session, backend: str) -> Dict[str, Any]:
     records = db.query(OperatorRecord).all()
     total = len(records)
     if total == 0:
-        return {"backend": backend, "coverage_rate": 0.0, "supported": 0, "fallback": 0, "missing": 0}
+        return {"backend": backend, "total_operators": total, "coverage_rate": 0.0, "supported": 0, "fallback": 0, "missing": 0}
 
     supported_count = 0
     fallback_count = 0
