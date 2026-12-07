@@ -47,13 +47,13 @@ def plan_workload_execution(
             fallback_nodes.append({
                 "op": op,
                 "target": "cpu",
-                "notes": record.notes
+                "notes": f"FALLBACK: {record.notes}"
             })
         else:
             fallback_nodes.append({
                 "op": op,
                 "target": "cpu",
-                "notes": f"Missing on {target_backend}; routed to host CPU execution kernel."
+                "notes": f"MISSING on {target_backend}; routed to host CPU execution kernel."
             })
 
     total = len(requested_ops)

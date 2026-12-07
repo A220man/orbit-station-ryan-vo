@@ -122,3 +122,30 @@ def test_deterministic_llm_advisory_offline():
     assert "findings" in adv
     assert len(adv["findings"]) >= 2
     assert "No external inference call was made" in adv["disclaimer"]
+
+
+def test_workload_planner_note_format(test_db):
+    """Verify that workload planner notes distinguish fallback from missing operators."""
+    requested = [
+        "aten::max_pool3d_with_indices",       # mps_status: supported
+        "aten::linalg_qr.out", # mps_status: missing
+        "aten::_standard_gamma", # mps_status: missing
+    ]
+    plan = plan_workload_execution("Test-Note-Format", "mps", requested, db=test_db)
+    
+    assert plan["total_ops"] == 3
+    assert plan["supported_ops_count"] == 1  # only max_pool3d_with_indices
+    assert plan["fallback_ops_count"] == 2  # linalg_qr.out and _standard_gamma
+    assert plan["coverage_score"] == 33.33
+    
+    # Check that notes are properly formatted
+    notes = [n["notes"] for n in plan["fallbacks"]]
+    
+    # The supported op should have no notes (or empty, depending on implementation)
+    # The missing ops should have "MISSING on mps" prefix
+    for note in notes:
+        assert "MISSING on mps" in note, f"Expected 'MISSING on mps' prefix in note: {note}"
+    
+    # Verify we have exactly 2 notes with the MISSING prefix
+    missing_notes = [n for n in notes if "MISSING on mps" in n]
+    assert len(missing_notes) == 2, f"Expected 2 notes with MISSING prefix, got {len(missing_notes)}"
