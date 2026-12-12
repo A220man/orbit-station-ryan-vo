@@ -130,6 +130,15 @@ DEFAULT_OPERATORS: List[Dict[str, Any]] = [
         "notes": "Standard 2D spatial convolution with dilation and grouping."
     },
     {
+        "op_name": "aten::relu",
+        "category": "activation",
+        "mps_status": "supported",
+        "vulkan_status": "supported",
+        "cpu_status": "supported",
+        "cuda_status": "supported",
+        "notes": "Rectified Linear Unit activation function."
+    },
+    {
         "op_name": "aten::scaled_dot_product_attention",
         "category": "transformer",
         "mps_status": "supported",
