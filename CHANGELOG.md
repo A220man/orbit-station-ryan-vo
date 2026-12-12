@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.14.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.13.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
@@ -92,3 +96,11 @@ Partial code published for continued development. Known issues: STATUS.md.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## 1.13.1 — work-in-progress checkpoint
+
+### Added
+- `aten::relu` operator to DEFAULT_OPERATORS list in `backend/app/services/operator_catalog.py` with supported status on MPS, Vulkan, CPU, and CUDA backends.
+
+### Fixed
+- None

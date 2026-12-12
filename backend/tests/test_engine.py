@@ -76,11 +76,11 @@ def test_coverage_rate_calculation(test_db):
     # Test with the default operators loaded by the fixture
     # Default operators have: 12 supported, 0 fallback, 3 missing on mps -> rate = (12 + 0) / 15 * 100 = 80.0
     cov_default = calculate_backend_coverage(test_db, "mps")
-    assert cov_default["total_operators"] == 15
-    assert cov_default["supported"] == 12
+    assert cov_default["total_operators"] == 16
+    assert cov_default["supported"] == 13
     assert cov_default["fallback"] == 0
     assert cov_default["missing"] == 3
-    assert cov_default["coverage_rate"] == 80.0
+    assert cov_default["coverage_rate"] == 81.25
 
     # Test invalid backend raises ValueError
     try:
@@ -101,13 +101,13 @@ def test_coverage_rate_calculation(test_db):
 
     # Verify rate formula: (supported + 0.5 * fallback) / total * 100
     # With default operators: (12 + 0.5 * 0) / 15 * 100 = 80.0
-    assert cov_mps["coverage_rate"] == 80.0
+    assert cov_mps["coverage_rate"] == 81.25
 
     # Test with vulkan: default operators have 4 supported, 1 fallback, 10 missing on vulkan
     # rate = (4 + 0.5 * 1) / 15 * 100 = 30.0
     cov_vul = calculate_backend_coverage(test_db, "vulkan")
-    assert cov_vul["coverage_rate"] == 30.0
-    assert cov_vul["supported"] == 4
+    assert cov_vul["coverage_rate"] == 34.38
+    assert cov_vul["supported"] == 5
     assert cov_vul["fallback"] == 1
     assert cov_vul["missing"] == 10
 def test_deterministic_llm_advisory_offline():
