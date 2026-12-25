@@ -149,3 +149,42 @@ def test_workload_planner_note_format(test_db):
     # Verify we have exactly 2 notes with the MISSING prefix
     missing_notes = [n for n in notes if "MISSING on mps" in n]
     assert len(missing_notes) == 2, f"Expected 2 notes with MISSING prefix, got {len(missing_notes)}"
+
+def test_coverage_rate_with_fallback_mix(test_db):
+    """Test coverage rate calculation with a mix of supported, fallback, and missing operators.
+
+    Adds an operator with fallback status and verifies the weighted formula:
+    rate = (supported + 0.5 * fallback) / total * 100
+    """
+    # Default: 13 supported, 0 fallback, 3 missing on mps -> rate = 81.25
+    cov_default = calculate_backend_coverage(test_db, "mps")
+    assert cov_default["coverage_rate"] == 81.25
+
+    # Add an operator with fallback status on mps
+    from app.models.database import OperatorRecord
+    fallback_op = OperatorRecord(
+        op_name="aten::test_fallback_op",
+        category="test",
+        mps_status="fallback",
+        vulkan_status="missing",
+        cpu_status="supported",
+        cuda_status="supported",
+        notes="Test fallback operator for coverage rate",
+    )
+    test_db.add(fallback_op)
+    test_db.commit()
+
+    # Now: 13 supported, 1 fallback, 3 missing, total=17
+    # rate = (13 + 0.5*1) / 17 * 100 = 13.5/17*100 = 79.411... ≈ 79.41
+    cov_fallback = calculate_backend_coverage(test_db, "mps")
+    assert cov_fallback["total_operators"] == 17
+    assert cov_fallback["supported"] == 13
+    assert cov_fallback["fallback"] == 1
+    assert cov_fallback["missing"] == 3
+    assert cov_fallback["coverage_rate"] == 79.41
+
+    # Remove the test op and verify we're back to default
+    test_db.delete(fallback_op)
+    test_db.commit()
+    cov_back = calculate_backend_coverage(test_db, "mps")
+    assert cov_back["coverage_rate"] == 81.25

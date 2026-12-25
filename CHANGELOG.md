@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.15.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.14.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
@@ -101,6 +105,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - `aten::relu` operator to DEFAULT_OPERATORS list in `backend/app/services/operator_catalog.py` with supported status on MPS, Vulkan, CPU, and CUDA backends.
+
+### Fixed
+- None
+
+## 1.14.1 — work-in-progress checkpoint
+
+### Added
+- New test `test_coverage_rate_with_fallback_mix` in `backend/tests/test_engine.py`
+  verifying the weighted coverage rate formula with fallback operators.
+- Coverage rate calculation now properly handles operators with "fallback" status,
+  weighted at half value per the formula: (supported + 0.5 * fallback) / total * 100.
+
+### Fixed
+- None
+
+## 1.14.1 — work-in-progress checkpoint
+
+### Added
+- New test `test_coverage_rate_with_fallback_mix` in `backend/tests/test_engine.py`
+  verifying the weighted coverage rate formula with fallback operators.
+- Coverage rate calculation properly handles operators with "fallback" status,
+  weighted at half value per the formula: (supported + 0.5 * fallback) / total * 100.
 
 ### Fixed
 - None
