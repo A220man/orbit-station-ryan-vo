@@ -74,7 +74,7 @@ def test_workload_planner_with_fallbacks(test_db):
 def test_coverage_rate_calculation(test_db):
     """Verify coverage rate calculation is correct for various operator statuses."""
     # Test with the default operators loaded by the fixture
-    # Default operators have: 12 supported, 0 fallback, 3 missing on mps -> rate = (12 + 0) / 15 * 100 = 80.0
+    # Default operators: 13 supported, 0 fallback, 3 missing on mps, total=16 -> rate = (13 + 0.5*0) / 16 * 100 = 81.25
     cov_default = calculate_backend_coverage(test_db, "mps")
     assert cov_default["total_operators"] == 16
     assert cov_default["supported"] == 13
